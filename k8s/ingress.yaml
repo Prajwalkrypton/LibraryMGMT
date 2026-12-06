@@ -1,0 +1,46 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: library-sys-ingress
+  namespace: library-system
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: library.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: library-sys-frontend
+                port:
+                  number: 80
+          - path: /auth
+            pathType: Prefix
+            backend:
+              service:
+                name: library-sys-api-gateway
+                port:
+                  number: 4000
+          - path: /books
+            pathType: Prefix
+            backend:
+              service:
+                name: library-sys-api-gateway
+                port:
+                  number: 4000
+          - path: /borrow
+            pathType: Prefix
+            backend:
+              service:
+                name: library-sys-api-gateway
+                port:
+                  number: 4000
+          - path: /health
+            pathType: Prefix
+            backend:
+              service:
+                name: library-sys-api-gateway
+                port:
+                  number: 4000
